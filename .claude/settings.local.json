@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(echo \"exit:$?\")",
+      "Bash(git:*)"
+    ]
+  }
+}

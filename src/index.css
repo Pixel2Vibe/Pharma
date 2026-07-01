@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cormorant Garamond + Inter are loaded via <link> in index.html.
+   For Storybook, they are loaded via .storybook/preview-head.html. */
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper-50 text-ink-900 font-body;
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Serif display defaults */
+  h1, h2, h3 {
+    @apply font-display text-ink-900;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+
+  /* A single, consistent focus treatment across the system —
+     square, offset, ink. No glow, no shadow. */
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 1px solid theme("colors.ink.900");
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: theme("colors.ink.900");
+    color: theme("colors.paper.50");
+  }
+}
